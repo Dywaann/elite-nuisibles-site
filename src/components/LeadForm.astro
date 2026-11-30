@@ -1,0 +1,72 @@
+---
+// Formulaire de devis (Web3Forms, même clé que les landings).
+// L'envoi et la validation sont gérés par le script global de Base.astro.
+import Icon from './Icon.astro';
+import { SITE } from '../data/site';
+interface Props { id?: string; source?: string; service?: string; title?: string; subtitle?: string; button?: string; message?: boolean; heading?: 'h2' | 'p' }
+const {
+  id = 'rappel',
+  source = 'Site principal',
+  service = 'Demande de devis - Site principal',
+  title = 'Mon devis gratuit en 5 min',
+  subtitle = 'Un expert vous appelle. Gratuit, sans engagement.',
+  button = 'J’obtiens mon devis',
+  message = false,
+  heading = 'h2',
+} = Astro.props;
+const H = heading;
+// Problème rencontré : liste courte, pré-remplie sur les pages dédiées à un nuisible.
+const PROBLEMS = ['Rats ou souris', 'Punaises de lit', 'Cafards ou blattes', 'Fourmis', 'Puces, mites ou acariens', 'Autre nuisible / je ne sais pas'];
+const s = service.toLowerCase();
+const preset = s.includes('rats') ? PROBLEMS[0] : s.includes('punaises') ? PROBLEMS[1] : s.includes('cafards') ? PROBLEMS[2] : s.includes('fourmis') ? PROBLEMS[3] : '';
+const test = import.meta.env.PUBLIC_NOINDEX === '1' ? '[TEST aperçu] ' : '';
+---
+<form id={id} class="glass form" novalidate data-lead data-source={source} data-service={service}>
+  <div>
+    <H class="form-title">{title}</H>
+    <p class="sub">{subtitle}</p>
+  </div>
+  <input type="hidden" name="access_key" value={SITE.web3formsKey} />
+  <input type="hidden" name="subject" value={`${test}Nouveau lead · ${source}`} />
+  <input type="hidden" name="from_name" value={`${source} Elite Nuisibles`} />
+  <input type="hidden" name="Service" value={service} />
+  <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden />
+  <div class="field" data-field="problem">
+    <label for={`${id}-pb`}>Votre problème</label>
+    <select id={`${id}-pb`} name="Problème rencontré" required>
+      <option value="" disabled selected={!preset}>Quel nuisible vous gêne ?</option>
+      {PROBLEMS.map((p) => <option value={p} selected={p === preset}>{p}</option>)}
+    </select>
+    <span class="err">Indiquez le nuisible concerné.</span>
+  </div>
+  <div class="field" data-field="name">
+    <label for={`${id}-name`}>Nom complet</label>
+    <input id={`${id}-name`} name="name" autocomplete="name" placeholder="Votre nom" required />
+    <span class="err">Indiquez votre nom.</span>
+  </div>
+  <div class="row">
+    <div class="field" data-field="phone">
+      <label for={`${id}-phone`}>Téléphone</label>
+      <input id={`${id}-phone`} name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 00 00 00 00" required />
+      <span class="err">Numéro de téléphone invalide.</span>
+    </div>
+    <div class="field" data-field="postal_code">
+      <label for={`${id}-cp`}>Code postal</label>
+      <input id={`${id}-cp`} name="postal_code" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="94000" required />
+      <span class="err">Code postal à 5 chiffres.</span>
+    </div>
+  </div>
+  {message && (
+    <div class="field">
+      <label for={`${id}-msg`}>Précisions (facultatif)</label>
+      <textarea id={`${id}-msg`} name="message" rows="3" placeholder="Ex : crottes dans la cuisine depuis 3 jours, bruits la nuit"></textarea>
+    </div>
+  )}
+  <button type="submit" class="btn btn-navy btn-block">{button}</button>
+  <p class="fail" role="alert">L'envoi a échoué. Appelez-nous directement au {SITE.phone}.</p>
+  <p class="note"><Icon name="lock" size={12} /> Vos données restent confidentielles. Aucun engagement.</p>
+  <div class="urgent">
+    Une urgence ? Appelez directement :<br />
+    <a href={SITE.phoneHref} data-cta="appel"><Icon name="phone" size={18} /> {SITE.phone}</a>
+  </div>
+</form>
