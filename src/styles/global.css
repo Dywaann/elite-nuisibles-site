@@ -182,13 +182,15 @@ a.card:hover { transform: translateY(-4px); box-shadow: 0 28px 60px rgba(5, 58, 
 .form .sub { font-size: 14px; color: var(--muted); }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label { font-size: 13px; font-weight: 700; }
-.field input, .field textarea { width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 1px solid #a9c3da; background: rgba(255, 255, 255, 0.85); color: var(--navy); font-size: 16px; }
+.field input, .field textarea, .field select { width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 1px solid #a9c3da; background: rgba(255, 255, 255, 0.85); color: var(--navy); font-size: 16px; }
 .field textarea { resize: vertical; min-height: 84px; }
 .field input::placeholder, .field textarea::placeholder { color: #4d6379; }
-.field input:focus, .field textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(23, 117, 181, 0.18); }
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(23, 117, 181, 0.18); }
 .field .err { font-size: 13px; font-weight: 600; color: #b3261e; display: none; }
 .field.invalid .err { display: block; }
-.field.invalid input { border-color: #b3261e; }
+.field.invalid input, .field.invalid select { border-color: #b3261e; }
+.field select { appearance: none; -webkit-appearance: none; padding-right: 42px; cursor: pointer; text-overflow: ellipsis; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23053a61' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.field select:invalid { color: #4d6379; }
 .form .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 14px; }
 .form .note { font-size: 12px; line-height: 1.5; color: var(--muted); }
 .form .fail { display: none; padding: 10px 12px; border-radius: 10px; background: #fdecea; color: #8c1d18; font-size: 14px; font-weight: 600; }

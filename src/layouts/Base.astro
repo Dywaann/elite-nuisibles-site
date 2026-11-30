@@ -105,14 +105,15 @@ const preview = import.meta.env.PUBLIC_NOINDEX === '1';
           const mark = (name: string, bad: boolean) => {
             const f = form.querySelector(`[data-field="${name}"]`);
             f?.classList.toggle('invalid', bad);
-            f?.querySelector('input')?.setAttribute('aria-invalid', String(bad));
+            f?.querySelector('input, select')?.setAttribute('aria-invalid', String(bad));
           };
           const name = String(fd.get('name') || '').trim();
           const phone = String(fd.get('phone') || '').replace(/[\s.-]/g, '');
           const cp = String(fd.get('postal_code') || '').trim();
-          const bad = [name.length < 2, !/^(\+33|0033|0)[1-9]\d{8}$/.test(phone), !/^\d{5}$/.test(cp)];
-          mark('name', bad[0]); mark('phone', bad[1]); mark('postal_code', bad[2]);
-          if (bad.some(Boolean)) { form.querySelector<HTMLInputElement>('.invalid input')?.focus(); return; }
+          const problem = String(fd.get('Problème rencontré') || '').trim();
+          const bad = [name.length < 2, !/^(\+33|0033|0)[1-9]\d{8}$/.test(phone), !/^\d{5}$/.test(cp), !problem];
+          mark('name', bad[0]); mark('phone', bad[1]); mark('postal_code', bad[2]); mark('problem', bad[3]);
+          if (bad.some(Boolean)) { form.querySelector<HTMLElement>('.invalid input, .invalid select')?.focus(); return; }
           const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
           const label = btn.textContent;
           btn.disabled = true; btn.textContent = 'Envoi en cours…';
@@ -121,7 +122,7 @@ const preview = import.meta.env.PUBLIC_NOINDEX === '1';
             const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
             const json = await res.json();
             if (!json.success) throw new Error('envoi refusé');
-            w.dataLayer?.push({ event: 'generate_lead', form_source: form.dataset.source, service: form.dataset.service });
+            w.dataLayer?.push({ event: 'generate_lead', form_source: form.dataset.source, service: form.dataset.service, problem });
             window.location.href = '/page-de-remerciement/';
           } catch {
             form.classList.add('failed');
