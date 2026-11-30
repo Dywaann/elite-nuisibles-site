@@ -67,9 +67,15 @@ const preview = import.meta.env.PUBLIC_NOINDEX === '1';
     <Footer />
     <div class="callbar">
       <a href={SITE.phoneHref} class="btn btn-call" data-cta="appel"><Icon name="phone" size={18} /><span>Appeler</span></a>
-      <a href="/demander-un-devis/" class="btn btn-navy">Devis gratuit</a>
+      <a href="/demander-un-devis/" class="btn btn-navy" data-devis>Devis gratuit</a>
     </div>
     <script>
+      // Bouton « Devis gratuit » de la barre mobile : descend jusqu'au formulaire de la page.
+      // Sans formulaire sur la page (mentions légales, 404), il garde le lien vers la page devis.
+      const devisBtn = document.querySelector<HTMLAnchorElement>('a[data-devis]');
+      const firstForm = document.querySelector<HTMLFormElement>('form[data-lead]');
+      if (devisBtn && firstForm?.id) devisBtn.href = `#${firstForm.id}`;
+
       // Menu mobile
       const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
       const menu = document.getElementById('menu-mobile');
