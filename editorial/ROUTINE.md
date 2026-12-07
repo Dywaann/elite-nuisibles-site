@@ -1,7 +1,10 @@
 # Routine de publication quotidienne
 
 Ce fichier est la procédure suivie chaque jour par la tâche planifiée « Publication quotidienne Élite Nuisibles ».
-Objectif : publier **un contenu par jour** sur elite-nuisibles-idf.fr (une page locale ou un article), sans intervention humaine, sans doublon et sans information inventée.
+Objectif : publier sur elite-nuisibles-idf.fr, sans intervention humaine, sans doublon et sans information inventée :
+
+- **un article chaque jour**, 7 jours sur 7 ;
+- **une page locale en plus les lundi, mercredi et vendredi**.
 
 Le contenu passe par une demande de fusion (pull request). GitHub vérifie le contenu (`npm run check:content`), génère le site, puis fusionne tout seul : Netlify met en ligne dans la foulée. **Ne jamais pousser directement sur `main`.**
 
@@ -10,14 +13,17 @@ Le contenu passe par une demande de fusion (pull request). GitHub vérifie le co
 1. Se placer sur `main` à jour (`git checkout main && git pull`), puis `npm ci`.
 2. Lire `editorial/queue.json` et `editorial/journal.md`.
 3. S'arrêter sans rien publier si :
-   - un contenu porte déjà la date du jour dans `queue.json` (la publication du jour est faite) ;
+   - un article porte déjà la date du jour dans `queue.json` (la publication du jour est faite) ;
    - `npm run check:content` ou `npm run build` échoue sur `main` avant toute modification (le site a un problème : le signaler dans le compte rendu, ne rien corriger soi-même en dehors des contenus) ;
    - le fichier `.github/workflows/publication-auto.yml` est absent.
 4. S'il reste une demande de fusion ouverte dont la branche commence par `auto/` : la reprendre (corriger ce que le contrôle signale et pousser sur cette branche) au lieu d'en créer une nouvelle.
 
-## 2. Choisir le sujet
+## 2. Choisir les sujets
 
-Prendre le **premier élément** de `queue.json` dont le statut est `todo`. Ne pas changer l'ordre.
+- **Chaque jour** : le premier élément de `queue.json` de type `article` dont le statut est `todo`.
+- **Les lundi, mercredi et vendredi (heure de Paris)** : en plus, le premier élément de type `locale` dont le statut est `todo`, sauf si une page locale porte déjà la date du jour.
+
+Ne pas changer l'ordre de la file. Les deux contenus du jour partent dans la même demande de fusion.
 
 ## 3. Se documenter
 
@@ -110,25 +116,31 @@ npm run check:content
 npm run build
 ```
 
-Corriger jusqu'à ce que les deux passent. Après 3 essais infructueux sur un même sujet : remettre le fichier de côté, passer l'élément en `skipped` avec la raison, et traiter le suivant (2 sujets tentés au maximum par jour).
+Corriger jusqu'à ce que les deux passent. Après 3 essais infructueux sur un même sujet : retirer le fichier, passer l'élément en `skipped` avec la raison, et traiter le suivant du même type (2 sujets tentés au maximum par type et par jour).
+
+Mieux vaut ne rien publier qu'un contenu faible : si un sujet ne permet pas d'écrire un texte utile et distinct de l'existant, le passer en `skipped`.
 
 ## 6. Enregistrer et publier
 
-1. Dans `editorial/queue.json`, passer l'élément à `"status": "done"` et ajouter `"slug"` et `"date"`.
-2. Ajouter une ligne à la fin de `editorial/journal.md` : `- AAAA-MM-JJ | type | /adresse/ | mot-clé`.
-3. Créer la branche `auto/AAAA-MM-JJ-<adresse>`, valider, pousser, ouvrir la demande de fusion vers `main` avec le titre `Publication auto : <titre>`.
-4. Une demande de fusion `auto/` ne contient **que** : le nouveau fichier de contenu, `editorial/queue.json` et `editorial/journal.md`. Tout autre fichier la fait refuser.
+1. Dans `editorial/queue.json`, passer chaque élément traité à `"status": "done"` et ajouter `"slug"` et `"date"`.
+2. Ajouter une ligne par contenu à la fin de `editorial/journal.md` : `- AAAA-MM-JJ | type | /adresse/ | mot-clé`.
+3. Créer la branche `auto/AAAA-MM-JJ-<adresse de l'article>`, valider, pousser, ouvrir la demande de fusion vers `main` avec le titre `Publication auto : <titre de l'article>`.
+4. Une demande de fusion `auto/` ne contient **que** : le ou les nouveaux fichiers de contenu (2 au maximum), `editorial/queue.json` et `editorial/journal.md`. Tout autre fichier la fait refuser.
 5. Attendre la fin du contrôle GitHub (quelques minutes) et vérifier que la demande est fusionnée. En cas d'échec : lire le message du contrôle, corriger sur la même branche, pousser (2 corrections au maximum).
 
 ## 7. Entretenir la file
 
-Quand il reste moins de 10 éléments `todo`, en ajouter 15 à la fin de `queue.json`, dans la même demande de fusion :
+Dans la même demande de fusion, ajouter des sujets à la fin de `queue.json` :
 
-- garder le rythme 3 pages locales pour 4 articles ;
+- quand il reste moins de 10 articles `todo` : 20 nouveaux articles ;
+- quand il reste moins de 6 pages locales `todo` : 12 nouvelles pages locales.
+
+Règles de choix :
+
 - pages locales : d'abord les villes du Val-de-Marne et les communes limitrophes de celles déjà en ligne, puis le reste de la petite couronne, puis la grande couronne ; un seul service par ville et par ajout ;
 - articles : des questions concrètes que se posent les particuliers, les syndics et les professionnels, sur les nuisibles traités par l'entreprise ; s'aider de `editorial/requetes-search-console.md` ;
 - aucun mot-clé déjà présent dans la file ou dans un contenu publié.
 
 ## 8. Compte rendu
 
-Terminer par un message court : ce qui a été publié (titre et adresse complète), le nombre de sujets restants dans la file, et tout problème rencontré (sujet écarté, contrôle en échec, anomalie du dépôt).
+Terminer par un message court : ce qui a été publié (titre et adresse complète de chaque contenu), le nombre d'articles et de pages locales restants dans la file, et tout problème rencontré (sujet écarté, contrôle en échec, anomalie du dépôt).

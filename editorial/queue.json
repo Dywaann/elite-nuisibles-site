@@ -1,5 +1,5 @@
 {
- "_aide": "File des contenus à publier, dans l'ordre. Un contenu par jour : le premier élément dont le statut est « todo ». Statuts : todo, done (avec slug et date), skipped (avec raison). Rythme : 3 pages locales et 4 articles par semaine.",
+ "_aide": "File des contenus à publier, dans l'ordre. Chaque jour : le premier article « todo ». Les lundi, mercredi et vendredi : en plus, la première page locale « todo ». Statuts : todo, done (avec slug et date), skipped (avec raison).",
  "items": [
   {
    "id": 1,

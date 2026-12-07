@@ -28,7 +28,7 @@ Netlify : commande `npm run build`, dossier publié `dist` (déjà réglé dans 
 | GTM, GA4, Clarity, vérification Search Console | identifiants dans `src/data/site.ts`, balises dans `src/layouts/Base.astro` |
 | Redirections 301 des anciennes URLs | `public/_redirects` |
 
-## Publication automatique (un contenu par jour)
+## Publication automatique (un article par jour, une page locale 3 fois par semaine)
 
 | Élément | Fichier |
 |---|---|
