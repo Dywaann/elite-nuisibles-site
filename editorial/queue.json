@@ -23,7 +23,9 @@
    "title": "Assurance habitation et nuisibles : ce qui est couvert",
    "angle": "Requête déjà en position 6. Expliquer ce que couvrent en général les contrats (rarement le traitement, parfois des garanties optionnelles), comment vérifier son contrat, qui paie sinon. Rester prudent : renvoyer au contrat de chacun.",
    "theme": "general",
-   "status": "todo"
+   "status": "done",
+   "slug": "assurance-habitation-nuisibles",
+   "date": "2026-12-07"
   },
   {
    "id": 3,
