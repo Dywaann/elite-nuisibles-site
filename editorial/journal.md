@@ -8,3 +8,4 @@ Une ligne par contenu publié : date | type | adresse | mot-clé.
 - 2026-12-07 | locale | /punaises-de-lit-saint-maur-des-fosses/ | punaises de lit saint-maur-des-fossés
 - 2026-12-07 | locale | /deratisation-maisons-alfort/ | dératisation maisons-alfort
 - 2026-12-07 | locale | /punaises-de-lit-maisons-alfort/ | punaises de lit maisons-alfort
+- 2026-12-07 | locale | /punaises-de-lit-vincennes/ | punaises de lit vincennes
