@@ -6,10 +6,14 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check:content": "node scripts/check-content.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.2.5",
     "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
   }
 }

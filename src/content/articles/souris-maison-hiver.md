@@ -2,6 +2,7 @@
 title: "Souris dans la maison en hiver : signes et solutions"
 seoTitle: "Souris dans la maison en hiver : signes et solutions"
 seoDescription: "Bruits dans les cloisons, crottes, emballages rongés : comment reconnaître une invasion de souris en hiver, pourquoi agir vite et comment s'en débarrasser durablement."
+keyword: "souris maison hiver"
 date: 2026-11-22
 image: /images/technicien-deratisation-rat-cuisine.webp
 excerpt: "Dès les premiers froids, les souris cherchent chaleur et nourriture chez vous. Les 5 signes qui ne trompent pas, et la méthode pour s'en débarrasser."

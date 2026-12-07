@@ -1,0 +1,10 @@
+# Journal des publications automatiques
+
+Une ligne par contenu publié : date | type | adresse | mot-clé.
+
+- 2026-12-07 | locale | /deratisation-creteil/ | dératisation créteil
+- 2026-12-07 | locale | /punaises-de-lit-creteil/ | punaises de lit créteil
+- 2026-12-07 | locale | /deratisation-saint-maur-des-fosses/ | dératisation saint-maur-des-fossés
+- 2026-12-07 | locale | /punaises-de-lit-saint-maur-des-fosses/ | punaises de lit saint-maur-des-fossés
+- 2026-12-07 | locale | /deratisation-maisons-alfort/ | dératisation maisons-alfort
+- 2026-12-07 | locale | /punaises-de-lit-maisons-alfort/ | punaises de lit maisons-alfort

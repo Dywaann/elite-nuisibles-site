@@ -1,0 +1,38 @@
+{
+  "_aide": "Images disponibles pour illustrer un article. Choisir celle dont le thème colle au sujet, en évitant de reprendre l'image des 3 derniers articles publiés.",
+  "rongeurs": [
+    "/images/deratisation-rat-paris-ile-de-france.webp",
+    "/images/deratisation-rat-capture-cage.webp",
+    "/images/technicien-deratisation-rat-cuisine.webp",
+    "/images/blog/rats-hantavirus-ile-de-france.webp"
+  ],
+  "punaises": [
+    "/images/traitement-punaises-de-lit-matelas.webp",
+    "/images/punaise-de-lit-drap-detection.webp",
+    "/images/technicien-traitement-punaises-de-lit-sommier.webp",
+    "/images/blog/punaise-de-lit-matelas.webp"
+  ],
+  "cafards": [
+    "/images/cafard-blatte-cuisine.webp",
+    "/images/traitement-cafards-blattes-cuisine.webp",
+    "/images/blog/infestation-cafards-logement-technicien.webp",
+    "/images/blog/cycle-de-vie-cafard-blatte.webp"
+  ],
+  "fourmis": [
+    "/images/invasion-fourmis-colonie.webp",
+    "/images/blog/invasion-fourmis-cuisine.webp"
+  ],
+  "mites": [
+    "/images/blog/mites-alimentaires-textiles.webp"
+  ],
+  "professionnels": [
+    "/images/desinsectisation-cuisine-professionnelle-restaurant.webp",
+    "/images/diagnostic-nuisibles-inspection-cuisine.webp"
+  ],
+  "general": [
+    "/images/techniciens-desinsectisation-logement-ile-de-france.webp",
+    "/images/technicien-anti-nuisibles-pulverisation-exterieur.webp",
+    "/images/diagnostic-nuisibles-inspection-cuisine.webp",
+    "/images/blog/repulsifs-naturels-nuisibles.webp"
+  ]
+}

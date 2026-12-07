@@ -1,7 +1,8 @@
 ---
 title: "Prix d'une dératisation à Paris et en Île-de-France : nos tarifs au m²"
 seoTitle: "Prix dératisation Paris et Île-de-France : tarifs au m²"
-seoDescription: "Combien coûte une dératisation à Paris et en Île-de-France ? Nos tarifs par surface dès 109 €, ce qui fait varier le prix, ce qui est inclus et qui doit payer entre locataire et propriétaire."
+seoDescription: "Combien coûte une dératisation à Paris et en Île-de-France ? Tarifs par surface dès 109 €, ce qui fait varier le prix et qui paie entre locataire et propriétaire."
+keyword: "prix dératisation"
 date: 2026-11-22
 image: /images/deratisation-rat-paris-ile-de-france.webp
 excerpt: "Dès 109 € jusqu'à 30 m². Notre grille par surface, les 4 facteurs qui font varier le prix, et les pièges à éviter sur un devis."
