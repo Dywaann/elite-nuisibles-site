@@ -1,8 +1,9 @@
-// Plan du site généré au build (pages fixes, pages nuisibles, articles).
+// Plan du site généré au build (pages fixes, pages nuisibles, pages locales, articles).
 import type { APIRoute } from 'astro';
 import { SITE } from '../data/site';
 import { PESTS } from '../data/pests';
 import { ARTICLES } from '../lib/articles';
+import { LOCAL_PAGES } from '../lib/locales';
 
 const STATIC = [
   '/',
@@ -21,6 +22,7 @@ export const GET: APIRoute = () => {
   const urls = [
     ...STATIC.map((loc) => ({ loc, lastmod: today, priority: loc === '/' ? '1.0' : '0.8' })),
     ...Object.values(PESTS).map((p) => ({ loc: p.path, lastmod: today, priority: '0.9' })),
+    ...LOCAL_PAGES.map((l) => ({ loc: l.path, lastmod: l.updated || l.date, priority: '0.8' })),
     ...ARTICLES.map((a) => ({ loc: `/${a.slug}/`, lastmod: a.updatedIso || a.date, priority: '0.6' })),
   ];
   const xml =

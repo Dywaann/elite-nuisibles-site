@@ -2,6 +2,7 @@
 title: "Cafards dans l'immeuble : syndic ou occupant, qui agit ?"
 seoTitle: "Cafards dans l'immeuble : syndic ou occupant, qui agit ?"
 seoDescription: "Cafards en copropriété : qui doit traiter et qui paie ? Parties communes, logement, rôle du syndic, démarches à suivre et prix d'une désinsectisation en Île-de-France."
+keyword: "cafards immeuble copropriété"
 date: 2026-11-22
 image: /images/cafard-blatte-cuisine.webp
 excerpt: "Dans un immeuble, traiter un seul appartement ne suffit presque jamais. Qui doit agir, qui paie, et comment obtenir un traitement coordonné."

@@ -1,0 +1,65 @@
+# Publication automatique des contenus.
+# Une demande de fusion dont la branche commence par « auto/ » est fusionnée toute seule si :
+#   1. elle ne touche qu'aux contenus (un article ou une page locale ajoutés, la file et le journal éditorial) ;
+#   2. le contrôle des contenus passe (doublons, structure, prix, liens) ;
+#   3. le site se génère sans erreur.
+# Netlify met ensuite le site en ligne. Toute autre demande de fusion reste manuelle.
+name: Publication automatique des contenus
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: publication-auto
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    if: startsWith(github.head_ref, 'auto/') && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Vérifier que seuls des contenus sont modifiés
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git diff --name-status "origin/${BASE_REF}...HEAD" > /tmp/changements.txt
+          cat /tmp/changements.txt
+          ajouts=0
+          while IFS=$'\t' read -r statut chemin autre; do
+            case "$statut:$chemin" in
+              A:src/content/articles/*.md|A:src/content/locales/*.md) ajouts=$((ajouts + 1)) ;;
+              M:editorial/queue.json|M:editorial/journal.md) ;;
+              *) echo "::error::Fichier non autorisé dans une publication automatique : $statut $chemin"; exit 1 ;;
+            esac
+          done < /tmp/changements.txt
+          if [ "$ajouts" -lt 1 ] || [ "$ajouts" -gt 2 ]; then
+            echo "::error::Une publication automatique ajoute 1 ou 2 contenus (trouvé : $ajouts)"; exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - name: Contrôle des contenus
+        run: npm run check:content
+      - name: Génération du site
+        run: npm run build
+
+      - name: Fusionner et publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr merge "$PR" --squash --delete-branch

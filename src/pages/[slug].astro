@@ -1,5 +1,5 @@
 ---
-// Pages à la racine du site : pages nuisibles (src/data/pests.ts) et articles du blog.
+// Pages à la racine du site : pages nuisibles (src/data/pests.ts), pages locales (src/content/locales) et articles du blog.
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Stars from '../components/Stars.astro';
@@ -19,6 +19,7 @@ import { PESTS, type PestPageData } from '../data/pests';
 import { SERVICES_NAV, SITE } from '../data/site';
 import { ARTICLES, ARTICLES_BY_SLUG, formatDateFr, type Article } from '../lib/articles';
 import { breadcrumbLd, faqLd, localBusinessLd } from '../lib/seo';
+import { LOCAL_PAGES, localsForService, type LocalPage } from '../lib/locales';
 
 export function getStaticPaths() {
   const pests = Object.values(PESTS).map((pest) => ({
@@ -26,13 +27,39 @@ export function getStaticPaths() {
     props: { kind: 'pest' as const, pest },
   }));
   const posts = ARTICLES.map((post) => ({ params: { slug: post.slug }, props: { kind: 'post' as const, post } }));
-  return [...pests, ...posts];
+  const locals = LOCAL_PAGES.map((local) => ({ params: { slug: local.slug }, props: { kind: 'local' as const, local } }));
+  return [...pests, ...locals, ...posts];
 }
 
-type Props = { kind: 'pest'; pest: PestPageData } | { kind: 'post'; post: Article };
+type Props = { kind: 'pest'; pest: PestPageData } | { kind: 'post'; post: Article } | { kind: 'local'; local: LocalPage };
 const props = Astro.props as Props;
 const pest = props.kind === 'pest' ? props.pest : null;
 const post = props.kind === 'post' ? props.post : null;
+const local = props.kind === 'local' ? props.local : null;
+
+// Pages locales rattachées à la page de service affichée.
+const pestKey = pest && Object.keys(PESTS).find((k) => PESTS[k] === pest);
+const pestLocals = pestKey ? localsForService(pestKey) : [];
+
+const lp = local?.pest;
+const localCrumbs = local && [
+  { name: 'Accueil', path: '/' },
+  { name: lp!.serviceName, path: lp!.path },
+  { name: local.city, path: local.path },
+];
+const localLd = local && {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: local.h1,
+  serviceType: lp!.serviceName,
+  description: local.seoDescription,
+  url: `${SITE.url}${local.path}`,
+  areaServed: { '@type': 'Place', name: local.city, address: { '@type': 'PostalAddress', addressLocality: local.city, ...(local.postalCode ? { postalCode: local.postalCode } : {}), addressRegion: local.department, addressCountry: 'FR' } },
+  provider: { '@id': `${SITE.url}/#business` },
+  offers: { '@type': 'Offer', priceCurrency: 'EUR', price: lp!.priceFrom.replace(/[^\d]/g, ''), description: `À partir de ${lp!.priceFrom}` },
+};
+const sameCity = local ? LOCAL_PAGES.filter((l) => l.city === local.city && l.slug !== local.slug) : [];
+const sameService = local ? LOCAL_PAGES.filter((l) => l.service === local.service && l.slug !== local.slug) : [];
 
 const pestCrumbs = pest && [
   { name: 'Accueil', path: '/' },
@@ -180,9 +207,124 @@ const others = post ? ARTICLES.filter((a) => a.slug !== post.slug).slice(0, 3) :
       </section>
     )}
 
+    {pestLocals.length > 0 && (
+      <section class="section" style="padding-top:0">
+        <div class="container">
+          <div class="section-head reveal"><span class="eyebrow">Près de chez vous</span><h2 class="h2">{pest.serviceName} dans votre ville</h2></div>
+          <div class="pest-chips center reveal">{pestLocals.map((l) => <a href={l.path}>{l.city}</a>)}</div>
+        </div>
+      </section>
+    )}
+
     <Engagements />
     <Reviews />
     <ConversionBlock source={`Site principal - ${pest.serviceName}`} service={pest.formService} />
+  </Base>
+)}
+
+{local && lp && localCrumbs && (
+  <Base
+    title={local.seoTitle}
+    description={local.seoDescription}
+    path={local.path}
+    image={lp.heroImage}
+    jsonLd={[localBusinessLd(), localLd!, faqLd(local.faq), breadcrumbLd(localCrumbs)]}
+    preloadImage={lp.heroImage}
+  >
+    <div class="container">
+      <section class="hero">
+        <nav aria-label="Fil d'Ariane">
+          <ol class="crumbs">
+            {localCrumbs.map((c, i) => <li>{i < localCrumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
+          </ol>
+        </nav>
+        <span class="chip chip-navy"><i class="dot" aria-hidden="true"></i>{local.department} · Intervention 7j/7</span>
+        <h1 class="h1">{local.h1}</h1>
+        <p class="lead">{local.lead} À partir de <b style="color:var(--navy)">{lp.priceFrom}</b>, prix fixe annoncé avant d'intervenir.</p>
+        <div class="cta-row">
+          <CallButton large />
+          <a href="#rappel" class="btn btn-ghost btn-lg m-hide" style="font-size:17px">Mon devis gratuit en 5 min</a>
+        </div>
+        <ul class="pills center">
+          {lp.bullets.map((b) => <li><Icon name="check" size={18} stroke={2.8} />{b}</li>)}
+        </ul>
+        <a class="rating" href="#avis"><Stars label={`Note ${SITE.rating.value} sur 5`} />{SITE.rating.value}/5 sur {SITE.rating.count} avis Google</a>
+      </section>
+
+      <section class="split" style="margin-bottom:32px">
+        <div class="photo split-main">
+          <img src={lp.heroImage} alt={`${lp.serviceName} ${local.cityIn}`} width="1600" height="900" fetchpriority="high" />
+          <span class="float end"><Icon name="shield" size={18} />Entreprise assurée</span>
+          <span class="float start"><i class="dot" aria-hidden="true"></i><span>Joignable 24h/24, 7j/7</span></span>
+        </div>
+        <div class="split-side">
+          <LeadForm source={`Site principal - ${local.h1}`} service={lp.formService} title="Mon devis gratuit en 5 min" subtitle="Un expert vous appelle. Gratuit, sans engagement." button="J'obtiens mon devis" />
+        </div>
+      </section>
+    </div>
+
+    <TrustStrip />
+
+    <section class="section">
+      <div class="container narrow">
+        <article class="glass article reveal"><div class="article-body" set:html={local.html} /></article>
+      </div>
+    </section>
+
+    {local.areas.length > 0 && (
+      <section class="section" style="padding-top:0">
+        <div class="container narrow">
+          <div class="section-head reveal"><span class="eyebrow">Zone d'intervention</span><h2 class="h2">Tous les quartiers, {local.cityIn}</h2></div>
+          <ul class="pills center reveal">{local.areas.map((a) => <li><Icon name="check" size={18} stroke={2.8} />{a}</li>)}</ul>
+        </div>
+      </section>
+    )}
+
+    <div class="container">
+      <section class="dark reveal">
+        <div class="section-head" style="margin-bottom:28px">
+          <span class="eyebrow">{lp.methods.eyebrow}</span>
+          <h2 class="h2">{lp.methods.title}</h2>
+          <p class="lead">{lp.methods.intro}</p>
+        </div>
+        <div class="grid grid-3 m-scroll" style="gap:16px">
+          {lp.methods.items.map((m) => (
+            <div class="tile">
+              {m.badge && <span class="badge">{m.badge}</span>}
+              <h3>{m.title}</h3>
+              <p>{m.text}</p>
+              <ul>{m.perks.map((k) => <li><Icon name="check" size={16} stroke={2.8} />{k}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <div class="cta-row" style="margin-top:28px"><CallButton /><a class="btn btn-ghost" href={lp.path}>Tout savoir sur ce service</a></div>
+      </section>
+    </div>
+
+    <Faq items={local.faq} title={`Vos questions, ${local.cityIn}`} />
+
+    {(sameCity.length > 0 || sameService.length > 0) && (
+      <section class="section" style="padding-top:0">
+        <div class="container narrow stack" style="gap:28px">
+          {sameCity.length > 0 && (
+            <div class="stack txt-c reveal" style="gap:14px">
+              <h2 class="h3">Nos autres interventions {local.cityIn}</h2>
+              <div class="pest-chips center">{sameCity.map((l) => <a href={l.path}>{l.pest.serviceName}</a>)}</div>
+            </div>
+          )}
+          {sameService.length > 0 && (
+            <div class="stack txt-c reveal" style="gap:14px">
+              <h2 class="h3">{lp.serviceName} dans les villes voisines</h2>
+              <div class="pest-chips center">{sameService.map((l) => <a href={l.path}>{l.city}</a>)}</div>
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    <Engagements />
+    <Reviews />
+    <ConversionBlock source={`Site principal - ${local.h1}`} service={lp.formService} />
   </Base>
 )}
 
