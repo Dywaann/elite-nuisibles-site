@@ -47,7 +47,9 @@
    "title": "Prix d'un traitement contre les punaises de lit en 2026",
    "angle": "Les trois méthodes et leurs tarifs du site par surface, ce qui fait varier le prix, ce qui est inclus. Uniquement les prix de src/data/site.ts.",
    "theme": "punaises",
-   "status": "todo"
+   "status": "done",
+   "slug": "prix-traitement-punaises-de-lit",
+   "date": "2026-12-08"
   },
   {
    "id": 5,
