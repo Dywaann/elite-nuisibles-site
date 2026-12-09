@@ -11,3 +11,5 @@ Une ligne par contenu publié : date | type | adresse | mot-clé.
 - 2026-12-07 | locale | /punaises-de-lit-vincennes/ | punaises de lit vincennes
 - 2026-12-07 | article | /assurance-habitation-nuisibles/ | assurance habitation nuisibles
 - 2026-12-08 | article | /prix-traitement-punaises-de-lit/ | prix traitement punaises de lit
+- 2026-12-09 | article | /choisir-entreprise-deratisation/ | choisir entreprise dératisation
+- 2026-12-09 | locale | /deratisation-alfortville/ | dératisation alfortville

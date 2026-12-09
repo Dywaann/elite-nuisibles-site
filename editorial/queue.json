@@ -38,7 +38,9 @@
    "keyword": "dératisation alfortville",
    "slugPrefix": "deratisation",
    "note": "Position 8. Ville limitrophe de Créteil et Maisons-Alfort, entre Seine et Marne.",
-   "status": "todo"
+   "status": "done",
+   "slug": "deratisation-alfortville",
+   "date": "2026-12-09"
   },
   {
    "id": 4,
@@ -58,7 +60,9 @@
    "title": "Comment choisir une entreprise de dératisation fiable",
    "angle": "Certibiocide, devis écrit, prix fixe, assurance, avis vérifiés, signaux d'alerte des faux dépanneurs. Beaucoup de requêtes « société / entreprise de dératisation ».",
    "theme": "rongeurs",
-   "status": "todo"
+   "status": "done",
+   "slug": "choisir-entreprise-deratisation",
+   "date": "2026-12-09"
   },
   {
    "id": 6,
