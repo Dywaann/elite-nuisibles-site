@@ -13,3 +13,4 @@ Une ligne par contenu publié : date | type | adresse | mot-clé.
 - 2026-12-08 | article | /prix-traitement-punaises-de-lit/ | prix traitement punaises de lit
 - 2026-12-09 | article | /choisir-entreprise-deratisation/ | choisir entreprise dératisation
 - 2026-12-09 | locale | /deratisation-alfortville/ | dératisation alfortville
+- 2026-12-10 | article | /crottes-de-rat-ou-de-souris/ | crottes de rat ou de souris

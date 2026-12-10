@@ -84,7 +84,9 @@
    "title": "Crottes de rat ou de souris : comment les différencier",
    "angle": "Taille, forme, emplacement, fraîcheur ; ce que cela dit de l'infestation ; nettoyage sans risque.",
    "theme": "rongeurs",
-   "status": "todo"
+   "status": "done",
+   "slug": "crottes-de-rat-ou-de-souris",
+   "date": "2026-12-10"
   },
   {
    "id": 8,
