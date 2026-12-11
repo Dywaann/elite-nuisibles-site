@@ -14,3 +14,5 @@ Une ligne par contenu publié : date | type | adresse | mot-clé.
 - 2026-12-09 | article | /choisir-entreprise-deratisation/ | choisir entreprise dératisation
 - 2026-12-09 | locale | /deratisation-alfortville/ | dératisation alfortville
 - 2026-12-10 | article | /crottes-de-rat-ou-de-souris/ | crottes de rat ou de souris
+- 2026-12-11 | article | /cafards-appartement-propre/ | cafards appartement propre
+- 2026-12-11 | locale | /deratisation-val-de-marne/ | dératisation val-de-marne
