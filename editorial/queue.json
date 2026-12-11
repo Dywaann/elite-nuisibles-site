@@ -75,7 +75,9 @@
    "keyword": "dératisation val-de-marne",
    "slugPrefix": "deratisation",
    "note": "Page départementale (requêtes « deratisation val de marne » et « deratisation 94 », position 8). Citer les principales communes et renvoyer vers les pages locales existantes. areas = communes.",
-   "status": "todo"
+   "status": "done",
+   "slug": "deratisation-val-de-marne",
+   "date": "2026-12-11"
   },
   {
    "id": 7,
@@ -108,7 +110,9 @@
    "title": "Pourquoi des cafards dans un appartement propre ?",
    "angle": "Les voies d'arrivée (gaines, cartons, voisins), l'humidité, la chaleur ; ce qui marche vraiment.",
    "theme": "cafards",
-   "status": "todo"
+   "status": "done",
+   "slug": "cafards-appartement-propre",
+   "date": "2026-12-11"
   },
   {
    "id": 10,
