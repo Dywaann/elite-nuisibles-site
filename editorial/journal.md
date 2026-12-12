@@ -16,3 +16,4 @@ Une ligne par contenu publié : date | type | adresse | mot-clé.
 - 2026-12-10 | article | /crottes-de-rat-ou-de-souris/ | crottes de rat ou de souris
 - 2026-12-11 | article | /cafards-appartement-propre/ | cafards appartement propre
 - 2026-12-11 | locale | /deratisation-val-de-marne/ | dératisation val-de-marne
+- 2026-12-12 | article | /punaises-de-lit-retour-de-voyage/ | punaises de lit retour de voyage
