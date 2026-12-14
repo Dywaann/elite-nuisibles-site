@@ -65,14 +65,17 @@ const preview = import.meta.env.PUBLIC_NOINDEX === '1';
               if (c.a && !loaded.ga) { loaded.ga = 1; script('https://www.googletagmanager.com/gtag/js?id=' + ga4Id); w.gtag('js', new Date()); w.gtag('config', ga4Id, { cookie_expires: 34128000 }); }
               if (c.a && !loaded.cl) { loaded.cl = 1; w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); }; script('https://www.clarity.ms/tag/' + clarityId); }
             }
-            function forget() {
+            // Efface les cookies des finalités non acceptées (y compris ceux déposés avant la mise en place du bandeau).
+            function forget(c) {
+              var keepA = c && c.a, keepP = c && c.p;
               d.cookie.split(';').forEach(function (k) {
                 var n = k.split('=')[0].trim();
-                if (/^(_ga|_gid|_gat|_gcl|_clck|_clsk|_uetsid|_uetvid|MUID)/.test(n)) ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (dm) { d.cookie = n + '=; Max-Age=0; path=/' + dm; });
+                if ((!keepA && /^(_ga|_gid|_gat|_clck|_clsk|MUID)/.test(n)) || (!keepP && /^(_gcl|_uetsid|_uetvid)/.test(n))) ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (dm) { d.cookie = n + '=; Max-Age=0; path=/' + dm; });
               });
             }
             var current = read();
             if (current) apply(current);
+            forget(current);
             w.enConsent = {
               get: function () { return current; },
               set: function (a, p) {
@@ -80,7 +83,7 @@ const preview = import.meta.env.PUBLIC_NOINDEX === '1';
                 current = { a: !!a, p: !!p, t: Date.now() };
                 try { localStorage.setItem(KEY, JSON.stringify(current)); } catch (e) {}
                 withdrawn = before && ((before.a && !current.a) || (before.p && !current.p));
-                if (withdrawn) { forget(); location.reload(); return; }
+                if (withdrawn) { forget(current); location.reload(); return; }
                 apply(current);
               },
             };
