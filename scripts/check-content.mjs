@@ -111,11 +111,18 @@ for (const a of articles) {
   const n = words(body).length;
   // Les articles publiés depuis la mise en place de l'automatisation suivent des règles un peu plus strictes.
   const strict = fm.date && isoOf(fm.date) >= '2026-12-07';
-  const minWords = strict ? 450 : 380;
+  // Depuis le 15 décembre 2026 : articles plus fouillés, avec un premier paragraphe qui répond à la question.
+  const deep = fm.date && isoOf(fm.date) >= '2026-12-15';
+  const minWords = deep ? 600 : strict ? 450 : 380;
   if (n < minWords) err(file, `texte trop court : ${n} mots (${minWords} minimum)`);
   if (n > 1200) err(file, `texte trop long : ${n} mots (1200 maximum)`);
   if (t.h2 < 3) err(file, 'au moins 3 intertitres de niveau 2 (##)');
-  if (t.internal.length < (strict ? 2 : 1)) err(file, `au moins ${strict ? 2 : 1} lien(s) interne(s)`);
+  if (t.internal.length < (deep ? 3 : strict ? 2 : 1)) err(file, `au moins ${deep ? 3 : strict ? 2 : 1} lien(s) interne(s)`);
+  if (deep) {
+    const first = body.trim().split(/\n\s*\n/)[0] || '';
+    if (/^#/.test(first) || !/\*\*[^*]+\*\*/.test(first)) err(file, 'le premier paragraphe doit répondre à la question du titre, avec la réponse en gras');
+    if (fm.theme !== undefined && !['rongeurs', 'punaises', 'cafards', 'fourmis', 'mites', 'professionnels', 'general'].includes(fm.theme)) err(file, 'theme invalide');
+  }
   if (!t.internal.some((l) => pestPaths.includes(l.split('#')[0]) || /^\/(tarifs|demander-un-devis|professionnels|services)/.test(l))) err(file, 'au moins un lien vers une page de service, les tarifs ou le devis');
 }
 

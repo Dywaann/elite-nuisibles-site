@@ -64,7 +64,7 @@ const test = import.meta.env.PUBLIC_NOINDEX === '1' ? '[TEST aperçu] ' : '';
   )}
   <button type="submit" class="btn btn-navy btn-block">{button}</button>
   <p class="fail" role="alert">L'envoi a échoué. Appelez-nous directement au {SITE.phone}.</p>
-  <p class="note"><Icon name="lock" size={12} /> Vos données restent confidentielles. Aucun engagement.</p>
+  <p class="note"><Icon name="lock" size={12} /> Données utilisées uniquement pour vous rappeler. <a href="/politique-de-confidentialite/" style="text-decoration:underline">Confidentialité</a></p>
   <div class="urgent">
     Une urgence ? Appelez directement :<br />
     <a href={SITE.phoneHref} data-cta="appel"><Icon name="phone" size={18} /> {SITE.phone}</a>

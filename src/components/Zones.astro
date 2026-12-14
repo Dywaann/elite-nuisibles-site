@@ -1,5 +1,8 @@
 ---
 import { ZONES } from '../data/site';
+import { LOCAL_PAGES } from '../lib/locales';
+// Villes qui ont déjà leur page : une puce par ville, vers sa première page locale.
+const cities = [...new Map(LOCAL_PAGES.map((l) => [l.city, l])).values()].slice(0, 14);
 ---
 <section class="section" aria-labelledby="titre-zones">
   <div class="container">
@@ -16,5 +19,11 @@ import { ZONES } from '../data/site';
         </div>
       ))}
     </div>
+    {cities.length > 0 && (
+      <div class="stack txt-c reveal" style="gap:14px;margin-top:28px">
+        <div class="pest-chips center">{cities.map((l) => <a href={l.path}>{l.city}</a>)}</div>
+        <a class="link-arrow" href="/zones-intervention/">Toutes nos zones d'intervention</a>
+      </div>
+    )}
   </div>
 </section>

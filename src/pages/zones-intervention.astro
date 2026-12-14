@@ -1,0 +1,53 @@
+---
+// Page carrefour : toutes les pages locales, classées par département. Elle sert de point d'entrée
+// aux visiteurs et à Google pour atteindre chaque page « service x ville » en deux clics.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CallButton from '../components/CallButton.astro';
+import ConversionBlock from '../components/ConversionBlock.astro';
+import { breadcrumbLd, localBusinessLd } from '../lib/seo';
+import { LOCAL_PAGES } from '../lib/locales';
+import { ZONES } from '../data/site';
+import { hlIdf } from '../lib/text';
+
+const path = '/zones-intervention/';
+const crumbs = [{ name: 'Accueil', path: '/' }, { name: "Zones d'intervention", path }];
+const ORDER = ['Paris', 'Val-de-Marne', 'Hauts-de-Seine', 'Seine-Saint-Denis', 'Essonne', 'Seine-et-Marne', 'Yvelines', "Val-d'Oise"];
+const departments = ORDER.map((name) => {
+  const pages = LOCAL_PAGES.filter((l) => l.department === name);
+  const cities = [...new Set(pages.map((l) => l.city))].sort((a, b) => a.localeCompare(b, 'fr'));
+  return { name, cities: cities.map((city) => ({ city, pages: pages.filter((l) => l.city === city) })) };
+}).filter((d) => d.cities.length > 0);
+---
+<Base
+  title="Zones d'intervention : dératisation et désinsectisation en Île-de-France"
+  description="Élite Nuisibles intervient à Paris et dans les 8 départements d'Île-de-France, 7j/7. Trouvez la page de votre ville : dératisation, punaises de lit, cafards."
+  path={path}
+  jsonLd={[localBusinessLd(), breadcrumbLd(crumbs)]}
+>
+  <PageHead crumbs={crumbs} title="Nos zones d'intervention en Île-de-France" intro="Basés à Créteil, nous intervenons à Paris et dans les 8 départements d'Île-de-France, 7j/7.">
+    <div class="cta-row"><CallButton large /></div>
+  </PageHead>
+
+  <section class="section" style="padding-top:8px">
+    <div class="container narrow stack" style="gap:20px">
+      {departments.map((d) => (
+        <div class="glass card stack reveal" style="gap:14px">
+          <h2 class="h3">{d.name}</h2>
+          <ul class="zone-list">
+            {d.cities.map((c) => (
+              <li><b>{c.city}</b>{c.pages.map((l) => <a href={l.path}>{l.h1}</a>)}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <div class="stack txt-c reveal" style="gap:12px">
+        <h2 class="h3" set:html={hlIdf("Votre ville n'est pas dans la liste ? Nous couvrons toute l'Île-de-France")} />
+        <ul class="pills center">{ZONES.map((z) => <li>{z.name}</li>)}</ul>
+        <p class="muted">Appelez-nous ou demandez votre <a href="/demander-un-devis/" style="text-decoration:underline">devis gratuit</a> : un expert vous répond 7j/7.</p>
+      </div>
+    </div>
+  </section>
+
+  <ConversionBlock source="Site principal - Zones d'intervention" />
+</Base>

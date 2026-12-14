@@ -100,9 +100,8 @@
    "postalCode": "91000",
    "keyword": "dératisation évry-courcouronnes",
    "slugPrefix": "deratisation",
-   "note": "Position 15.",
-   "status": "skipped",
-   "raison": "Écarté le 2026-12-14 : le gabarit des pages locales affiche automatiquement « Sur place en moins d'1h, 7j/7 » (bullets de src/data/pests.ts), promesse réservée à Paris et à la petite couronne. À repasser en todo une fois le gabarit adapté aux départements 77, 78, 91 et 95."
+   "note": "Position 15. Hors petite couronne : le gabarit affiche « Intervention rapide, 7j/7 ».",
+   "status": "todo"
   },
   {
    "id": 9,

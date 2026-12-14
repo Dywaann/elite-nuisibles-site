@@ -47,29 +47,104 @@ const preview = import.meta.env.PUBLIC_NOINDEX === '1';
     <script is:inline>document.documentElement.classList.add('js');</script>
     {!preview && (
       <Fragment>
-    <!-- Google Tag Manager -->
-    <script is:inline define:vars={{ gtm: SITE.gtmId }}>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',gtm);</script>
-    <!-- Google Analytics 4 -->
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4Id}`}></script>
-    <script is:inline define:vars={{ ga4: SITE.ga4Id }}>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',ga4);</script>
-    <!-- Microsoft Clarity -->
-    <script is:inline define:vars={{ clarity: SITE.clarityId }}>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",clarity);</script>
+        <!-- Consentement (CNIL, Consent Mode v2) : Google Tag Manager, Google Analytics et Microsoft Clarity
+             ne sont chargés qu'après accord du visiteur. Le choix est conservé 6 mois dans le navigateur. -->
+        <script is:inline define:vars={{ gtmId: SITE.gtmId, ga4Id: SITE.ga4Id, clarityId: SITE.clarityId }}>
+          (function (w, d) {
+            var KEY = 'en-consent', SIX_MONTHS = 183 * 864e5, loaded = {};
+            w.dataLayer = w.dataLayer || [];
+            w.gtag = function () { w.dataLayer.push(arguments); };
+            w.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted' });
+            function script(src) { var s = d.createElement('script'); s.async = true; s.src = src; d.head.appendChild(s); }
+            function read() {
+              try { var c = JSON.parse(localStorage.getItem(KEY) || 'null'); return c && Date.now() - c.t < SIX_MONTHS ? c : null; } catch (e) { return null; }
+            }
+            function apply(c) {
+              w.gtag('consent', 'update', { analytics_storage: c.a ? 'granted' : 'denied', ad_storage: c.p ? 'granted' : 'denied', ad_user_data: c.p ? 'granted' : 'denied', ad_personalization: c.p ? 'granted' : 'denied' });
+              if ((c.a || c.p) && !loaded.gtm) { loaded.gtm = 1; w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); script('https://www.googletagmanager.com/gtm.js?id=' + gtmId); }
+              if (c.a && !loaded.ga) { loaded.ga = 1; script('https://www.googletagmanager.com/gtag/js?id=' + ga4Id); w.gtag('js', new Date()); w.gtag('config', ga4Id, { cookie_expires: 34128000 }); }
+              if (c.a && !loaded.cl) { loaded.cl = 1; w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); }; script('https://www.clarity.ms/tag/' + clarityId); }
+            }
+            function forget() {
+              d.cookie.split(';').forEach(function (k) {
+                var n = k.split('=')[0].trim();
+                if (/^(_ga|_gid|_gat|_gcl|_clck|_clsk|_uetsid|_uetvid|MUID)/.test(n)) ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (dm) { d.cookie = n + '=; Max-Age=0; path=/' + dm; });
+              });
+            }
+            var current = read();
+            if (current) apply(current);
+            w.enConsent = {
+              get: function () { return current; },
+              set: function (a, p) {
+                var before = current, withdrawn;
+                current = { a: !!a, p: !!p, t: Date.now() };
+                try { localStorage.setItem(KEY, JSON.stringify(current)); } catch (e) {}
+                withdrawn = before && ((before.a && !current.a) || (before.p && !current.p));
+                if (withdrawn) { forget(); location.reload(); return; }
+                apply(current);
+              },
+            };
+          })(window, document);
+        </script>
       </Fragment>
     )}
   </head>
   <body>
-    {!preview && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${SITE.gtmId}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>}
     <a class="skip" href="#contenu">Aller au contenu principal</a>
     <Header />
     <main id="contenu">
       <slot />
     </main>
     <Footer />
+    {!preview && (
+      <div class="consent glass" id="cookies" role="dialog" aria-modal="false" aria-labelledby="cookies-titre" hidden>
+        <p class="consent-title" id="cookies-titre">Vos cookies, votre choix</p>
+        <p class="consent-text">Avec votre accord, nous mesurons l'audience du site et l'efficacité de nos publicités. Rien n'est déposé sans votre accord. <a href="/politique-de-confidentialite/">En savoir plus</a></p>
+        <div class="consent-options" hidden>
+          <label><input type="checkbox" checked disabled /> <span><b>Nécessaires</b> : fonctionnement du site et mémorisation de votre choix.</span></label>
+          <label><input type="checkbox" data-consent="a" /> <span><b>Mesure d'audience</b> : Google Analytics, Microsoft Clarity.</span></label>
+          <label><input type="checkbox" data-consent="p" /> <span><b>Publicité</b> : mesure des campagnes Google Ads.</span></label>
+        </div>
+        <div class="consent-actions">
+          <button type="button" class="btn btn-navy" data-consent-btn="refuse">Tout refuser</button>
+          <button type="button" class="btn btn-navy" data-consent-btn="accept">Tout accepter</button>
+          <button type="button" class="consent-link" data-consent-btn="custom">Personnaliser</button>
+        </div>
+      </div>
+    )}
     <div class="callbar">
       <a href={SITE.phoneHref} class="btn btn-call" data-cta="appel"><Icon name="phone" size={18} /><span>Appeler</span></a>
       <a href="/demander-un-devis/" class="btn btn-navy" data-devis>Devis gratuit</a>
     </div>
     <script>
+      // Bandeau cookies : affiché tant qu'aucun choix valable n'est enregistré, et rouvert par « Gérer mes cookies ».
+      const consentBox = document.getElementById('cookies');
+      const consentApi = (window as any).enConsent;
+      if (consentBox && consentApi) {
+        const options = consentBox.querySelector<HTMLElement>('.consent-options')!;
+        const custom = consentBox.querySelector<HTMLButtonElement>('[data-consent-btn="custom"]')!;
+        const boxes = { a: consentBox.querySelector<HTMLInputElement>('[data-consent="a"]')!, p: consentBox.querySelector<HTMLInputElement>('[data-consent="p"]')! };
+        const open = (detailed = false) => {
+          const c = consentApi.get();
+          boxes.a.checked = !!c?.a; boxes.p.checked = !!c?.p;
+          options.hidden = !detailed; custom.textContent = detailed ? 'Enregistrer mes choix' : 'Personnaliser';
+          consentBox.hidden = false; document.body.classList.add('has-consent');
+        };
+        const close = () => { consentBox.hidden = true; document.body.classList.remove('has-consent'); };
+        consentBox.addEventListener('click', (e) => {
+          const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-consent-btn]');
+          if (!btn) return;
+          const kind = btn.dataset.consentBtn;
+          if (kind === 'custom' && options.hidden) { open(true); return; }
+          if (kind === 'accept') consentApi.set(true, true);
+          else if (kind === 'refuse') consentApi.set(false, false);
+          else consentApi.set(boxes.a.checked, boxes.p.checked);
+          close();
+        });
+        document.querySelectorAll('[data-cookies]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); open(true); }));
+        if (!consentApi.get()) open();
+      }
+
       // Bouton « Devis gratuit » de la barre mobile : descend jusqu'au formulaire de la page.
       // Sans formulaire sur la page (mentions légales, 404), il garde le lien vers la page devis.
       const devisBtn = document.querySelector<HTMLAnchorElement>('a[data-devis]');
