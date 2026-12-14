@@ -18,3 +18,5 @@ Une ligne par contenu publié : date | type | adresse | mot-clé.
 - 2026-12-11 | locale | /deratisation-val-de-marne/ | dératisation val-de-marne
 - 2026-12-12 | article | /punaises-de-lit-retour-de-voyage/ | punaises de lit retour de voyage
 - 2026-12-13 | article | /rat-dans-les-toilettes/ | rat dans les toilettes
+- 2026-12-14 | article | /prix-desinsectisation-cafards/ | prix désinsectisation cafards
+- 2026-12-14 | locale | /deratisation-choisy-le-roi/ | dératisation choisy-le-roi
