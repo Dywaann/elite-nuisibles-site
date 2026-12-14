@@ -101,7 +101,8 @@
    "keyword": "dératisation évry-courcouronnes",
    "slugPrefix": "deratisation",
    "note": "Position 15.",
-   "status": "todo"
+   "status": "skipped",
+   "raison": "Écarté le 2026-12-14 : le gabarit des pages locales affiche automatiquement « Sur place en moins d'1h, 7j/7 » (bullets de src/data/pests.ts), promesse réservée à Paris et à la petite couronne. À repasser en todo une fois le gabarit adapté aux départements 77, 78, 91 et 95."
   },
   {
    "id": 9,
@@ -125,7 +126,9 @@
    "keyword": "dératisation choisy-le-roi",
    "slugPrefix": "deratisation",
    "note": "",
-   "status": "todo"
+   "status": "done",
+   "slug": "deratisation-choisy-le-roi",
+   "date": "2026-12-14"
   },
   {
    "id": 11,
@@ -169,7 +172,9 @@
    "title": "Prix d'une désinsectisation contre les cafards",
    "angle": "Tarifs du site par surface, gel ou pulvérisation, nombre de passages, cas des immeubles.",
    "theme": "cafards",
-   "status": "todo"
+   "status": "done",
+   "slug": "prix-desinsectisation-cafards",
+   "date": "2026-12-14"
   },
   {
    "id": 15,
