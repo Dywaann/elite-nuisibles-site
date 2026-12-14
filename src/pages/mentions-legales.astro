@@ -13,13 +13,14 @@ const crumbs = [{ name: 'Accueil', path: '/' }, { name: 'Mentions légales', pat
       <h2>Éditeur du site</h2>
       <p>Le site <b>elite-nuisibles-idf.fr</b> est édité par :</p>
       <ul>
-        <li><b>{SITE.legalName}</b>, société par actions simplifiée</li>
+        <li><b>{SITE.legalName}</b>, société par actions simplifiée au capital de {SITE.capital}</li>
         <li>Siège social : {SITE.address.street}, {SITE.address.zip} {SITE.address.city}</li>
-        <li>SIREN : {SITE.siren}</li>
+        <li>RCS {SITE.rcs} {SITE.siren} · SIRET du siège : {SITE.siret}</li>
+        <li>TVA intracommunautaire : {SITE.vat}</li>
         <li>Téléphone : <a href={SITE.phoneHref}>{SITE.phone}</a></li>
         <li>E-mail : <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
       </ul>
-      <p>Directeur de la publication : le président de la société {SITE.legalName}.</p>
+      <p>Directeur de la publication : {SITE.publisher}.</p>
 
       <h2>Hébergeur</h2>
       <p>Le site est hébergé par <b>Netlify, Inc.</b>, 101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis (<a href="https://www.netlify.com/" rel="noopener">netlify.com</a>).</p>
