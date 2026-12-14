@@ -377,6 +377,32 @@ p, li { text-wrap: pretty; }
 .cta-band .txt { align-items: center; }
 .note-c { text-align: center; }
 
+/* ---------- Zones d'intervention ---------- */
+.zone-list { display: flex; flex-direction: column; gap: 10px; }
+.zone-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.zone-list b { flex: 0 0 100%; color: var(--navy); }
+.zone-list a { padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.7); border: 1px solid var(--line); font-size: 14px; font-weight: 700; color: var(--blue-dark); }
+.zone-list a:hover { background: #fff; border-color: var(--blue); }
+@media (max-width: 719px) { .zone-list b { flex-basis: 100%; } }
+.legal-links a:hover { text-decoration: underline; }
+
+/* ---------- Bandeau cookies ---------- */
+.consent { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 70; width: min(560px, calc(100vw - 24px)); padding: 20px 22px; border-radius: 22px; background: rgba(255, 255, 255, 0.94); box-shadow: 0 18px 50px rgba(5, 58, 97, 0.22); display: flex; flex-direction: column; gap: 12px; }
+.consent[hidden], .consent-options[hidden] { display: none; }
+.consent-title { font-weight: 800; font-size: 17px; color: var(--navy); }
+.consent-text { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.consent-text a { color: var(--blue-dark); font-weight: 700; text-decoration: underline; }
+.consent-options { display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--muted); }
+.consent-options label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.consent-options input { width: 18px; height: 18px; margin-top: 2px; flex: none; accent-color: var(--navy); }
+.consent-options b { color: var(--navy); }
+.consent-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.consent-actions .btn { flex: 1 1 150px; min-height: 46px; padding: 10px 16px; font-size: 15px; }
+.consent-link { flex: 1 1 100%; background: none; border: 0; padding: 6px; font: inherit; font-size: 14px; font-weight: 700; color: var(--blue-dark); text-decoration: underline; cursor: pointer; }
+@media (max-width: 719px) { .consent { bottom: 92px; padding: 16px; } }
+@media (min-width: 900px) { .consent { left: 24px; bottom: 24px; transform: none; width: 430px; } }
+.cookie-link { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; }
+
 /* ---------- Allègement mobile ---------- */
 @media (max-width: 719px) {
   .m-hide { display: none !important; }

@@ -14,6 +14,9 @@ const STATIC = [
   '/contact-elite-nuisibles-idf/',
   '/demander-un-devis/',
   '/blog/',
+  '/zones-intervention/',
+  '/mentions-legales/',
+  '/politique-de-confidentialite/',
   '/cgu/',
 ];
 

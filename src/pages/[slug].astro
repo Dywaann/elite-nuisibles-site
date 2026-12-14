@@ -58,6 +58,9 @@ const localLd = local && {
   provider: { '@id': `${SITE.url}/#business` },
   offers: { '@type': 'Offer', priceCurrency: 'EUR', price: lp!.priceFrom.replace(/[^\d]/g, ''), description: `À partir de ${lp!.priceFrom}` },
 };
+// Le délai « moins d'1h » ne vaut que pour Paris et la petite couronne.
+const nearBase = local ? ['Paris', 'Hauts-de-Seine', 'Seine-Saint-Denis', 'Val-de-Marne'].includes(local.department) : true;
+const localBullets = lp ? lp.bullets.map((b) => (nearBase ? b : b.replace(/Sur place en moins d.1h, 7j\/7/, 'Intervention rapide, 7j/7'))) : [];
 const sameCity = local ? LOCAL_PAGES.filter((l) => l.city === local.city && l.slug !== local.slug) : [];
 const sameService = local ? LOCAL_PAGES.filter((l) => l.service === local.service && l.slug !== local.slug) : [];
 
@@ -77,7 +80,11 @@ const serviceLd = pest && {
   provider: { '@id': `${SITE.url}/#business` },
   offers: { '@type': 'Offer', priceCurrency: 'EUR', price: pest.priceFrom.replace(/[^\d]/g, ''), description: `À partir de ${pest.priceFrom}` },
 };
-const related = pest ? pest.related.map((s) => ARTICLES_BY_SLUG[s]).filter(Boolean) : [];
+// Articles affichés sur une page de service : les plus récents du même thème, complétés par la sélection fixe.
+const pestTheme = pest && Object.entries({ deratisation: 'rongeurs', punaises: 'punaises', cafards: 'cafards', fourmis: 'fourmis' }).find(([k]) => PESTS[k] === pest)?.[1];
+const related = pest
+  ? [...new Set([...ARTICLES.filter((a) => a.theme === pestTheme).slice(0, 3), ...pest.related.map((s) => ARTICLES_BY_SLUG[s]).filter(Boolean)])].slice(0, 3)
+  : [];
 
 const postPath = post && `/${post.slug}/`;
 const postCrumbs = post && [
@@ -97,7 +104,15 @@ const articleLd = post && {
   author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
   publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: `${SITE.url}${SITE.logoPng}` } },
 };
-const others = post ? ARTICLES.filter((a) => a.slug !== post.slug).slice(0, 3) : [];
+const others = post
+  ? ARTICLES.filter((a) => a.slug !== post.slug)
+      .map((a, i) => ({ a, score: (a.theme && a.theme === post.theme ? 100 : 0) - i }))
+      .sort((x, y) => y.score - x.score)
+      .slice(0, 3)
+      .map((x) => x.a)
+  : [];
+const THEME_PEST: Record<string, string> = { rongeurs: 'deratisation', punaises: 'punaises', cafards: 'cafards', fourmis: 'fourmis' };
+const postPest = post?.theme && THEME_PEST[post.theme] ? PESTS[THEME_PEST[post.theme]] : undefined;
 ---
 {pest && pestCrumbs && (
   <Base
@@ -246,7 +261,7 @@ const others = post ? ARTICLES.filter((a) => a.slug !== post.slug).slice(0, 3) :
           <a href="#rappel" class="btn btn-ghost btn-lg m-hide" style="font-size:17px">Mon devis gratuit en 5 min</a>
         </div>
         <ul class="pills center">
-          {lp.bullets.map((b) => <li><Icon name="check" size={18} stroke={2.8} />{b}</li>)}
+          {localBullets.map((b) => <li><Icon name="check" size={18} stroke={2.8} />{b}</li>)}
         </ul>
         <a class="rating" href="#avis"><Stars label={`Note ${SITE.rating.value} sur 5`} />{SITE.rating.value}/5 sur {SITE.rating.count} avis Google</a>
       </section>
@@ -342,7 +357,7 @@ const others = post ? ARTICLES.filter((a) => a.slug !== post.slug).slice(0, 3) :
       <p class="muted" style="font-size:14px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px 18px">
         <span>{post.updatedIso ? `Mis à jour le ${formatDateFr(post.updatedIso)}` : `Publié le ${formatDateFr(post.date)}`}</span>
         <span>{post.readingMinutes} min de lecture</span>
-        <span>Par l'équipe Elite Nuisibles IDF</span>
+        <span>Par l'équipe Elite Nuisibles IDF, techniciens certifiés Certibiocide</span>
       </p>
     </PageHead>
     <section class="section" style="padding-top:24px">
@@ -353,8 +368,8 @@ const others = post ? ARTICLES.filter((a) => a.slug !== post.slug).slice(0, 3) :
             <div class="article-body" set:html={post.html} />
             <div class="dark" style="margin-top:36px;border-radius:24px;padding:28px">
               <p class="h3" style="font-size:22px">Besoin d'un professionnel ?</p>
-              <p style="margin:8px 0 18px">Un technicien certifié chez vous en moins d'1h. Déplacement et devis gratuits.</p>
-              <CallButton label={SITE.phone} />
+              <p style="margin:8px 0 18px">Un technicien certifié chez vous en moins d'1h à Paris et en petite couronne. Déplacement et devis gratuits.</p>
+              <div class="cta-row" style="justify-content:flex-start"><CallButton label={SITE.phone} />{postPest && <a class="btn btn-ghost" href={postPest.path}>{postPest.serviceName}</a>}</div>
             </div>
           </article>
           <aside class="split-side sticky-side">

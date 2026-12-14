@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { breadcrumbLd } from '../lib/seo';
+import { SITE } from '../data/site';
+const path = '/politique-de-confidentialite/';
+const crumbs = [{ name: 'Accueil', path: '/' }, { name: 'Politique de confidentialité', path }];
+---
+<Base title="Politique de confidentialité et cookies | Elite Nuisibles IDF" description="Comment Elite Nuisibles IDF utilise vos données personnelles et les cookies : finalités, durées de conservation, destinataires, vos droits et comment les exercer." path={path} jsonLd={[breadcrumbLd(crumbs)]}>
+  <PageHead crumbs={crumbs} title="Politique de confidentialité et cookies" intro="Mise à jour le 14 décembre 2026." compact />
+  <section class="section" style="padding-top:28px">
+    <div class="container narrow"><div class="glass article"><div class="article-body">
+      <p><b>En bref :</b> nous utilisons vos coordonnées uniquement pour répondre à votre demande et réaliser votre intervention. Nous ne les vendons jamais. Aucun cookie de mesure ou de publicité n'est déposé sans votre accord.</p>
+
+      <h2>Qui est responsable de vos données ?</h2>
+      <p>{SITE.legalName}, {SITE.address.street}, {SITE.address.zip} {SITE.address.city} (SIREN {SITE.siren}). Contact : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+      <h2>Quelles données, pour quoi faire ?</h2>
+      <table>
+        <thead><tr><th>Données</th><th>Finalité</th><th>Base légale</th><th>Conservation</th></tr></thead>
+        <tbody>
+          <tr><td>Nom, téléphone, code postal, nuisible concerné, précisions (formulaires du site, appels)</td><td>Vous rappeler, établir un devis, organiser l'intervention</td><td>Mesures prises à votre demande avant un contrat</td><td>3 ans après le dernier contact si la demande reste sans suite</td></tr>
+          <tr><td>Coordonnées, adresse d'intervention, devis et factures</td><td>Réaliser et facturer la prestation, assurer le suivi</td><td>Exécution du contrat et obligations comptables</td><td>10 ans pour les pièces comptables</td></tr>
+          <tr><td>Données de navigation (pages vues, appareil, clics), si vous l'acceptez</td><td>Mesurer l'audience du site et l'efficacité de nos publicités</td><td>Votre consentement</td><td>13 mois au plus</td></tr>
+        </tbody>
+      </table>
+      <p>Les champs des formulaires sont limités au strict nécessaire. Ne nous transmettez pas d'informations sensibles (santé, par exemple) dans la zone de texte libre.</p>
+
+      <h2>Qui reçoit vos données ?</h2>
+      <ul>
+        <li><b>L'équipe d'Élite Nuisibles</b> : accueil téléphonique, gestion et techniciens.</li>
+        <li><b>Nos prestataires techniques</b>, qui agissent sur nos instructions : Netlify (hébergement du site), Web3Forms (transmission des formulaires par e-mail), Axonaut (devis et factures).</li>
+        <li><b>Si vous acceptez les cookies correspondants</b> : Google (Google Analytics, Google Tag Manager, Google Ads) et Microsoft (Clarity).</li>
+      </ul>
+      <p>Certains de ces prestataires sont établis aux États-Unis. Les transferts sont alors encadrés par le cadre de protection des données UE-États-Unis ou par les clauses contractuelles types de la Commission européenne.</p>
+      <p>Vos données ne sont ni vendues, ni louées, ni cédées à des tiers à des fins commerciales.</p>
+
+      <h2 id="cookies">Cookies et traceurs</h2>
+      <p>Lors de votre première visite, un bandeau vous permet d'accepter, de refuser ou de choisir. Refuser est aussi simple qu'accepter, et le site fonctionne de la même façon. Votre choix est conservé 6 mois, puis redemandé. Vous pouvez le modifier à tout moment : <button type="button" class="cookie-link" data-cookies>gérer mes cookies</button>.</p>
+      <table>
+        <thead><tr><th>Catégorie</th><th>Service</th><th>À quoi ça sert</th><th>Durée</th></tr></thead>
+        <tbody>
+          <tr><td>Nécessaire</td><td>Élite Nuisibles (stockage local « en-consent »)</td><td>Mémoriser votre choix sur les cookies</td><td>6 mois</td></tr>
+          <tr><td>Mesure d'audience (avec accord)</td><td>Google Analytics 4 (cookies _ga)</td><td>Compter les visites et connaître les pages consultées</td><td>13 mois</td></tr>
+          <tr><td>Mesure d'audience (avec accord)</td><td>Microsoft Clarity (cookies _clck, _clsk)</td><td>Comprendre la navigation pour améliorer le site (parcours, clics)</td><td>12 mois au plus</td></tr>
+          <tr><td>Publicité (avec accord)</td><td>Google Ads, via Google Tag Manager (cookies _gcl)</td><td>Savoir si un appel ou une demande vient d'une annonce</td><td>90 jours</td></tr>
+        </tbody>
+      </table>
+      <p>Sans votre accord, aucun de ces outils n'est chargé.</p>
+
+      <h2>Vos droits</h2>
+      <p>Vous pouvez accéder à vos données, les faire rectifier ou effacer, limiter leur traitement ou vous y opposer, demander leur portabilité et retirer votre consentement à tout moment.</p>
+      <p>Pour exercer vos droits, écrivez à <a href={`mailto:${SITE.email}`}>{SITE.email}</a> ou à {SITE.legalName}, {SITE.address.street}, {SITE.address.zip} {SITE.address.city}. Nous répondons dans un délai d'un mois.</p>
+      <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL : <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">cnil.fr/fr/plaintes</a>.</p>
+
+      <h2>Démarchage téléphonique</h2>
+      <p>Nous vous appelons uniquement à la suite de votre demande. Vous pouvez vous inscrire gratuitement sur la liste d'opposition au démarchage téléphonique sur <a href="https://www.bloctel.gouv.fr/" rel="noopener">bloctel.gouv.fr</a>.</p>
+
+      <h2>Sécurité</h2>
+      <p>Le site est servi en HTTPS. L'accès aux demandes est réservé aux personnes qui en ont besoin pour vous répondre.</p>
+    </div></div></div>
+  </section>
+</Base>

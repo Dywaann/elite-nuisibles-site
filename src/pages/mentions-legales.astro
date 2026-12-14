@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { breadcrumbLd } from '../lib/seo';
+import { SITE } from '../data/site';
+const path = '/mentions-legales/';
+const crumbs = [{ name: 'Accueil', path: '/' }, { name: 'Mentions légales', path }];
+---
+<Base title="Mentions légales | Elite Nuisibles IDF" description="Mentions légales du site elite-nuisibles-idf.fr : éditeur, hébergeur, propriété intellectuelle et contact d’Elite Nuisibles IDF, à Créteil." path={path} jsonLd={[breadcrumbLd(crumbs)]}>
+  <PageHead crumbs={crumbs} title="Mentions légales" intro="Mises à jour le 14 décembre 2026." compact />
+  <section class="section" style="padding-top:28px">
+    <div class="container narrow"><div class="glass article"><div class="article-body">
+      <h2>Éditeur du site</h2>
+      <p>Le site <b>elite-nuisibles-idf.fr</b> est édité par :</p>
+      <ul>
+        <li><b>{SITE.legalName}</b>, société par actions simplifiée</li>
+        <li>Siège social : {SITE.address.street}, {SITE.address.zip} {SITE.address.city}</li>
+        <li>SIREN : {SITE.siren}</li>
+        <li>Téléphone : <a href={SITE.phoneHref}>{SITE.phone}</a></li>
+        <li>E-mail : <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+      </ul>
+      <p>Directeur de la publication : le président de la société {SITE.legalName}.</p>
+
+      <h2>Hébergeur</h2>
+      <p>Le site est hébergé par <b>Netlify, Inc.</b>, 101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis (<a href="https://www.netlify.com/" rel="noopener">netlify.com</a>).</p>
+
+      <h2>Activité</h2>
+      <p>Élite Nuisibles IDF réalise des prestations de dératisation, de désinsectisation et de désinfection pour les particuliers et les professionnels, à Paris et en Île-de-France. Ses techniciens sont titulaires du certificat Certibiocide.</p>
+
+      <h2>Propriété intellectuelle</h2>
+      <p>Les textes, photographies, logos et éléments graphiques du site sont la propriété d'Élite Nuisibles ou de leurs auteurs. Toute reproduction sans autorisation écrite est interdite. Les logos des enseignes citées appartiennent à leurs propriétaires respectifs.</p>
+
+      <h2>Données personnelles et cookies</h2>
+      <p>Le traitement de vos données et l'usage des cookies sont décrits dans notre <a href="/politique-de-confidentialite/">politique de confidentialité</a>. Vous pouvez modifier votre choix à tout moment : <button type="button" class="cookie-link" data-cookies>gérer mes cookies</button>.</p>
+
+      <h2>Conditions générales</h2>
+      <p>Les conditions d'utilisation du site et les conditions de vente des prestations figurent sur la page <a href="/cgu/">CGU et CGV</a>.</p>
+
+      <h2>Contact</h2>
+      <p>Pour toute question sur le site ou son contenu : <a href={`mailto:${SITE.email}`}>{SITE.email}</a> ou <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>
+    </div></div></div>
+  </section>
+</Base>

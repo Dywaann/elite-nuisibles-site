@@ -37,7 +37,7 @@ Ne pas changer l'ordre de la file. Les deux contenus du jour partent dans la mê
 ### Ce qu'on peut affirmer sur l'entreprise (et rien d'autre)
 
 - Élite Nuisibles IDF est basée à Créteil (34 rue de Bretagne) et intervient dans les 8 départements d'Île-de-France, 7j/7, téléphone ouvert 24h/24.
-- Technicien sur place **en moins d'1h à Paris et en petite couronne (75, 92, 93, 94)**. Pour le 77, 78, 91 et 95 : écrire « intervention rapide, 7j/7 », jamais « moins d'1h ».
+- Technicien sur place **en moins d'1h à Paris et en petite couronne (75, 92, 93, 94)**. Pour le 77, 78, 91 et 95 : écrire « intervention rapide, 7j/7 », jamais « moins d'1h ». Le gabarit des pages locales adapte seul ses pastilles selon le département.
 - Déplacement et diagnostic gratuits, prix fixe annoncé avant l'intervention, devis en 5 min.
 - Techniciens certifiés Certibiocide, entreprise assurée, véhicules non marqués, résultat garanti.
 - Les prix : uniquement ceux de `src/data/site.ts` et `src/data/pests.ts`. Aucun autre montant en euros, même une amende ou un prix moyen du marché (le contrôle le refuse).
@@ -79,7 +79,17 @@ faq:
 ---
 ```
 
-Texte : 500 à 800 mots, au moins 3 intertitres `##`, pas de titre `#`, 3 à 5 questions de FAQ différentes de celles des autres contenus.
+Texte : 600 à 900 mots, au moins 3 intertitres `##`, pas de titre `#`, 3 à 5 questions de FAQ différentes de celles des autres contenus.
+
+Ce qui fait un bon article (à respecter à chaque fois) :
+
+1. **La réponse d'abord.** Le premier paragraphe répond à la question du titre en 2 ou 3 phrases (40 à 60 mots), avec la réponse en gras. C'est ce paragraphe que Google et les assistants IA reprennent.
+2. **Du concret que les concurrents n'ont pas** : un tableau comparatif, une liste d'étapes numérotées, des repères chiffrés vérifiés (taille, durée, température), une erreur fréquente expliquée.
+3. **Un intertitre par question réelle** que se pose le lecteur, formulé comme il la taperait dans Google.
+4. **Le maillage** : un lien vers la page de service du nuisible, un lien vers un autre article du même thème, et un lien vers une page locale quand l'article cite une ville ou un département (liste sur `/zones-intervention/`).
+5. **Une fin utile** : quand appeler un professionnel, avec le lien vers le devis ou les tarifs. Pas de résumé final.
+
+Avant d'écrire, lire les 3 premiers résultats Google sur le mot-clé pour voir ce qu'ils couvrent, puis apporter au moins un élément qu'aucun ne donne. Ne rien copier.
 
 ### Page locale : `src/content/locales/<service>-<ville>.md`
 
