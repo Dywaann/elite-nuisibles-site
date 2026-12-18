@@ -21,3 +21,5 @@ Une ligne par contenu publié : date | type | adresse | mot-clé.
 - 2026-12-14 | article | /prix-desinsectisation-cafards/ | prix désinsectisation cafards
 - 2026-12-14 | locale | /deratisation-choisy-le-roi/ | dératisation choisy-le-roi
 - 2026-12-15 | article | /deratisation-ecole-creche/ | dératisation école crèche
+- 2026-12-18 | article | /mites-alimentaires/ | mites alimentaires
+- 2026-12-18 | locale | /deratisation-evry-courcouronnes/ | dératisation évry-courcouronnes

@@ -101,7 +101,9 @@
    "keyword": "dératisation évry-courcouronnes",
    "slugPrefix": "deratisation",
    "note": "Position 15. Hors petite couronne : le gabarit affiche « Intervention rapide, 7j/7 ».",
-   "status": "todo"
+   "status": "done",
+   "slug": "deratisation-evry-courcouronnes",
+   "date": "2026-12-18"
   },
   {
    "id": 9,
@@ -219,7 +221,9 @@
    "title": "Mites alimentaires : s'en débarrasser pour de bon",
    "angle": "Reconnaître, vider et nettoyer les placards, bocaux, pièges à phéromones, quand traiter.",
    "theme": "mites",
-   "status": "todo"
+   "status": "done",
+   "slug": "mites-alimentaires",
+   "date": "2026-12-18"
   },
   {
    "id": 19,
