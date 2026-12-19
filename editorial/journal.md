@@ -23,3 +23,4 @@ Une ligne par contenu publié : date | type | adresse | mot-clé.
 - 2026-12-15 | article | /deratisation-ecole-creche/ | dératisation école crèche
 - 2026-12-18 | article | /mites-alimentaires/ | mites alimentaires
 - 2026-12-18 | locale | /deratisation-evry-courcouronnes/ | dératisation évry-courcouronnes
+- 2026-12-19 | article | /fourmis-dans-la-cuisine/ | fourmis dans la cuisine
