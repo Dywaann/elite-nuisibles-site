@@ -232,7 +232,9 @@
    "title": "Fourmis dans la cuisine : d'où viennent-elles et comment les arrêter",
    "angle": "Pistes, nid, erreurs fréquentes (insecticide en bombe), traitement du nid.",
    "theme": "fourmis",
-   "status": "todo"
+   "status": "done",
+   "slug": "fourmis-dans-la-cuisine",
+   "date": "2026-12-19"
   },
   {
    "id": 20,
